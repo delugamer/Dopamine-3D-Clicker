@@ -1,0 +1,115 @@
+<Window x:Class="Dopamine3D.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="DOPAMINE CORE 3D" Height="640" Width="1020"
+        WindowStartupLocation="CenterScreen" Background="#090D16">
+
+    <Grid>
+        <!-- MENÚ PRINCIPAL -->
+        <Grid x:Name="MenuPrincipal" Panel.ZIndex="10">
+            <Border Background="#CC0F172A" BorderBrush="#4438BDF8" BorderThickness="1.5"
+                    CornerRadius="28" Padding="36" MaxWidth="520"
+                    HorizontalAlignment="Center" VerticalAlignment="Center">
+                <StackPanel>
+                    <TextBlock Text="FIRST-PERSON 3D INCREMENTAL" Foreground="#7DD3FC"
+                               FontSize="12" FontWeight="Bold" HorizontalAlignment="Center"/>
+                    <TextBlock Text="DOPAMINE CORE 3D" Foreground="White"
+                               FontSize="34" FontWeight="ExtraBold" HorizontalAlignment="Center" Margin="0,6,0,10"/>
+                    <TextBlock Text="Empieza lento y simple. Sube tu multiplicador y desata giro rápido, sacudón de cámara y clics dopamínicos."
+                               Foreground="#CBD5E1" FontSize="14" TextWrapping="Wrap" TextAlignment="Center" Margin="0,0,0,24"/>
+
+                    <Button Content="▶ JUGAR" Click="EmpezarJuego_Click"
+                            Background="#38BDF8" Foreground="#061021" FontWeight="Bold" FontSize="16"
+                            Padding="18,12" BorderThickness="0" Cursor="Hand" Margin="0,0,0,10"/>
+                    <Button Content="Salir" Click="Salir_Click"
+                            Background="#22FFFFFF" Foreground="White" FontWeight="SemiBold" FontSize="13"
+                            Padding="14,10" BorderBrush="#55FFFFFF" BorderThickness="1" Cursor="Hand"/>
+                </StackPanel>
+            </Border>
+        </Grid>
+
+        <!-- ESCENA 3D EN PRIMERA PERSONA -->
+        <Grid x:Name="EscenaJuego" Visibility="Collapsed">
+            <Viewport3D x:Name="Viewport" MouseLeftButtonDown="Viewport_MouseLeftButtonDown">
+                <Viewport3D.Camera>
+                    <PerspectiveCamera x:Name="CamaraFP" Position="0,0.4,5.5" LookDirection="0,-0.08,-1"
+                                       UpDirection="0,1,0" FieldOfView="60"/>
+                </Viewport3D.Camera>
+
+                <ModelVisual3D>
+                    <ModelVisual3D.Content>
+                        <Model3DGroup>
+                            <AmbientLight Color="#607090"/>
+                            <DirectionalLight Color="#FFFFFF" Direction="-1,-1,-1"/>
+                            <PointLight Color="#38BDF8" Position="0,1.5,2.5" Range="10"/>
+
+                            <!-- Núcleo 3D principal -->
+                            <GeometryModel3D x:Name="NucleoModelo">
+                                <GeometryModel3D.Geometry>
+                                    <MeshGeometry3D x:Name="MallaNucleo"/>
+                                </GeometryModel3D.Geometry>
+                                <GeometryModel3D.Material>
+                                    <DiffuseMaterial>
+                                        <DiffuseMaterial.Brush>
+                                            <SolidColorBrush x:Name="ColorNucleo" Color="#64748B"/>
+                                        </DiffuseMaterial.Brush>
+                                    </DiffuseMaterial>
+                                </GeometryModel3D.Material>
+                                <GeometryModel3D.Transform>
+                                    <Transform3DGroup>
+                                        <ScaleTransform3D x:Name="EscalaNucleo" ScaleX="1" ScaleY="1" ScaleZ="1"/>
+                                        <RotateTransform3D>
+                                            <RotateTransform3D.Rotation>
+                                                <AxisAngleRotation3D x:Name="RotacionNucleo" Axis="0.3,1,0.2" Angle="0"/>
+                                            </RotateTransform3D.Rotation>
+                                        </RotateTransform3D>
+                                    </Transform3DGroup>
+                                </GeometryModel3D.Transform>
+                            </GeometryModel3D>
+                        </Model3DGroup>
+                    </ModelVisual3D.Content>
+                </ModelVisual3D>
+            </Viewport3D>
+
+            <!-- HUD SUPERIOR -->
+            <Border Background="#88111827" BorderBrush="#33FFFFFF" BorderThickness="1"
+                    CornerRadius="18" Padding="18,12" Margin="20"
+                    HorizontalAlignment="Left" VerticalAlignment="Top">
+                <StackPanel>
+                    <TextBlock x:Name="TxtPuntos" Text="DOPAMINA: 0" Foreground="#38BDF8" FontSize="26" FontWeight="ExtraBold"/>
+                    <TextBlock x:Name="TxtStats" Text="Por clic: +1 | Nivel Hype: 1 (Lento)" Foreground="#E2E8F0" FontSize="13"/>
+                </StackPanel>
+            </Border>
+
+            <!-- PANEL DE MEJORAS INCREMENTALES -->
+            <Border Background="#99111827" BorderBrush="#44FFFFFF" BorderThickness="1"
+                    CornerRadius="20" Padding="16" Margin="20" Width="260"
+                    HorizontalAlignment="Right" VerticalAlignment="Center">
+                <StackPanel>
+                    <TextBlock Text="MEJORAS" Foreground="White" FontSize="16" FontWeight="Bold" Margin="0,0,0,10"/>
+
+                    <Button x:Name="BtnMejoraClic" Click="ComprarClic_Click"
+                            Background="#28FFFFFF" Foreground="White" Padding="10" Margin="0,0,0,8" Cursor="Hand">
+                        <TextBlock x:Name="TxtBtnClic" Text="+ Poder de Clic (Costo: 10)" TextWrapping="Wrap"/>
+                    </Button>
+
+                    <Button x:Name="BtnMejoraVelocidad" Click="ComprarVelocidad_Click"
+                            Background="#28FFFFFF" Foreground="White" Padding="10" Margin="0,0,0,8" Cursor="Hand">
+                        <TextBlock x:Name="TxtBtnVel" Text="⚡ Giro y Ritmo (Costo: 25)" TextWrapping="Wrap"/>
+                    </Button>
+
+                    <Button x:Name="BtnAutoPulso" Click="ComprarAuto_Click"
+                            Background="#28FFFFFF" Foreground="White" Padding="10" Margin="0,0,0,14" Cursor="Hand">
+                        <TextBlock x:Name="TxtBtnAuto" Text="🔥 Auto-Pulso /s (Costo: 50)" TextWrapping="Wrap"/>
+                    </Button>
+
+                    <Button Content="Menú Principal" Click="VolverMenu_Click"
+                            Background="#22F43F5E" Foreground="#FDA4AF" Padding="10,7" Cursor="Hand"/>
+                </StackPanel>
+            </Border>
+
+            <!-- MIRILLA CENTRAL EN PRIMERA PERSONA -->
+            <Ellipse Width="10" Height="10" Fill="#AAFFFFFF" HorizontalAlignment="Center" VerticalAlignment="Center" IsHitTestVisible="False"/>
+        </Grid>
+    </Grid>
+</Window>
